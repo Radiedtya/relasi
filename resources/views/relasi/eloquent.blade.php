@@ -8,14 +8,11 @@
         @foreach ($mahasiswa as $mhs)
             <div class="card mb-4 border rounded-3 shadow-sm p-3">
                 <h3 class="fw-bold">
-                    {{ $mhs->nama ?? '-' }}
+                    {{ $mhs->nama ?? 'tidak ada nama' }}
                     <small class="text-muted">
-                        ({{ $mhs->nim ?? 'NIM tidak tersedia' }})
+                        ({{ $mhs->nim ?? 'tidak ada nim' }})
                     </small>
                 </h3>
-
-                {{-- <p class="text-secondary">Kelas : <strong></strong></p> --}}
-
                 <h5>Hobi :</h5>
                 <ul>
                     @forelse ($mhs->hobis as $tampung)
@@ -24,11 +21,11 @@
                         <li><em>Belum punya hobi</em></li>
                     @endforelse
                 </ul>
-                <hr class="">
+                <hr>
                 <div class="mt-3">
                     <ul>
-                        <li>Nama Wali : <strong>{{ $mhs->wali->nama ?? '-' }}</strong></li>
-                        <li>Dosen Pembimbing : <strong>{{ $mhs->dosen->nama ?? '-' }}</strong></li>
+                        <li>Nama Wali : <strong>{{ $mhs->wali->nama ?? 'tidak memiliki wali' }}</strong></li>
+                        <li>Dosen Pembimbing : <strong>{{ $mhs->dosen->nama ?? 'tidak memiliki dosen' }}</strong></li>
                     </ul>
                 </div>
             </div>

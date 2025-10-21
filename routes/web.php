@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RelasiController;
+use App\Http\Controllers\MahasiswaController;
 use App\Models\Wali;
 use App\Models\Mahasiswa;
 use App\Models\Hobi;
@@ -32,6 +33,8 @@ Route::get('/hobi/Memasak', function () {
 });
 
 Route::get('eloquent', [RelasiController::class, 'eloquent']);
+// buat crud
+Route::resource('mahasiswa', MahasiswaController::class);
 
 Auth::routes();
 
